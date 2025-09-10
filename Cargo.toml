@@ -1,3 +1,4 @@
 
 [workspace]
-members = ["src/rcore"]
+members = ["src/app", "src/rcore"]
+resolver = "3"
