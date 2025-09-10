@@ -33,12 +33,7 @@ Public API:
 
 Building with Bazel (minimal):
 
-1. Ensure Bazel is installed on your system.
-2. From the repository root (where this `README.md` and `WORKSPACE` live) run:
-
-```bash
-# build the ccore library
-bazel build //src/ccore:ccore
-```
-
-This will produce a library artifact under Bazel's output tree. The `WORKSPACE` contains a minimal `rules_cc` http_archive; in a real project you may want to pin a stable release and add additional toolchains or platform-specific settings.
+- build the ccore library
+  `bazel build //src/ccore:ccore`
+- build the rcore library
+  `bazel build //src/rcore:rcore`
