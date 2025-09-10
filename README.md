@@ -15,6 +15,11 @@ This project uses the following tools and languages
 - ccore - a C++ library combining all compute intesive code written in C++. may depend / link on other C++ libraries and rcore.
 - app - main application written in rust.
 
+## Resources
+
+- [bazel-rust-guided-experiment](https://github.com/prestontw/bazel-rust-guided-experiment/tree/main/src)
+- [Building a Rust workspace with Bazel](https://www.tweag.io/blog/2023-07-27-building-rust-workspace-with-bazel/)
+
 ## Installation
 
 #### Bazel
@@ -23,16 +28,12 @@ This project uses the following tools and languages
 2. search for bazelisk.exe, one of those files is a symbolik link called bazelisk.exe.
 3. rename the symbolic link to bazel.exe, you may bow use bazel command from the terminal (it will actually use bazelisk under the hood)
 
-## Bazel C++ library: src/ccore
-
-A small C++ library `ccore` is provided under `src/ccore`. It exposes a C-compatible API in `ccore_c.h` and a C++ implementation in `ccore.hpp` / `ccore.cpp`.
-
-Public API:
-
 - `int32_t c_add_i32(int32_t a, int32_t b);` — adds two 32-bit integers and returns the sum.
 
 Building with Bazel (minimal):
 
+- build all targets
+  `bazel build //...`
 - build the ccore library
   `bazel build //src/ccore:ccore`
 - build the rcore library

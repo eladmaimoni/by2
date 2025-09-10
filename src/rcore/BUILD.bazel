@@ -1,13 +1,14 @@
+package(default_visibility = ["//visibility:public"])
+
 load("@rules_rust//rust:defs.bzl", "rust_library")
 
 # Bazel rust library for the `rcore` crate.
 # We keep Cargo.toml for Cargo support; this BUILD file allows Bazel to build the crate.
+
+
 rust_library(
     name = "rcore",
     srcs = glob([
         "src/**/*.rs",
     ]),
-    edition = "2024",
-    crate_root = "src/lib.rs",
-    visibility = ["//visibility:public"],
 )
