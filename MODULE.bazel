@@ -1,6 +1,11 @@
 ###############################################################################
-# Bazel now uses Bzlmod by default to manage external dependencies.
-# Please consider migrating your external dependencies from WORKSPACE to MODULE.bazel.
+# Bazel module file. We add rules_rust to enable building Rust crates with Bazel
+# while keeping the existing Cargo support (do not remove Cargo.toml files).
 #
-# For more details, please check https://github.com/bazelbuild/bazel/issues/18958
+# This module uses the official rules_rust bzlmod module. For details see:
+# https://bazelbuild.github.io/rules_rust/
 ###############################################################################
+
+module(name = "by2", version = "0.1.0")
+
+bazel_dep(name = "rules_rust", version = "0.64.0")
