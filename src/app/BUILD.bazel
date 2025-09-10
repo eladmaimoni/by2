@@ -1,0 +1,14 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+load("@crates//:defs.bzl", "aliases", "all_crate_deps")
+
+# Bazel rust library for the `rcore` crate.
+# We keep Cargo.toml for Cargo support; this BUILD file allows Bazel to build the crate.
+rust_binary(
+    name = "app",
+    srcs = glob([
+        "src/**/*.rs",
+    ]),
+    deps = all_crate_deps(
+        normal = True,
+    ),
+)
